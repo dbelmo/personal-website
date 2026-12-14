@@ -53,7 +53,7 @@ flowchart TD
 - `content/` — Localized page definitions (`_index*.md`, `cv*.md`)
 - `templates/` — Tera HTML templates (`base.html`, `index.html`, `cv.html`, `404.html`)
 - `sass/main.scss` — Dark/Light themes and layout styles
-- `static/` — Static assets (`favicon.svg`, `robots.txt`, `theme.js`)
+- `static/` — Static assets (`favicon.png`, `logo-dark.png`, `logo-light.png`, `robots.txt`, `theme.js`)
 - `sws.toml` — `static-web-server` configuration and HTTP security headers
 
 ## Run in Docker

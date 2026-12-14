@@ -29,7 +29,10 @@
   <link rel="alternate" hreflang="es" href="{{ url_es }}">
   <link rel="alternate" hreflang="ca" href="{{ url_ca }}">
   <link rel="alternate" hreflang="x-default" href="{{ url_en }}">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  {% set favicon_hash = get_hash(path="favicon.png", sha_type=256, base64=false) %}
+  {% set logo_dark_hash = get_hash(path="logo-dark.png", sha_type=256, base64=false) %}
+  {% set logo_light_hash = get_hash(path="logo-light.png", sha_type=256, base64=false) %}
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?h={{ favicon_hash | truncate(length=12, end="") }}">
   {% set css_hash = get_hash(path="main.css", sha_type=256, base64=false) %}
   {% set js_hash = get_hash(path="theme.js", sha_type=256, base64=false) %}
   <link rel="stylesheet" href="/main.css?h={{ css_hash | truncate(length=12, end="") }}">
@@ -44,9 +47,9 @@
     <header class="site-header">
       <div class="container header-inner">
         <a href="{{ home_url }}" class="brand" aria-label="{{ config.title }} {{ trans(key='nav_home', lang=active_lang) }}">
-          <span class="brand-prompt" aria-hidden="true">&gt;_</span>
+          <img src="/logo-dark.png?h={{ logo_dark_hash | truncate(length=12, end="") }}" alt="" width="33" height="46" class="brand-logo logo-for-dark" aria-hidden="true">
+          <img src="/logo-light.png?h={{ logo_light_hash | truncate(length=12, end="") }}" alt="" width="33" height="46" class="brand-logo logo-for-light" aria-hidden="true">
           <span class="brand-name">{{ config.title }}</span>
-          <span class="brand-status" aria-hidden="true"></span>
         </a>
 
         <nav class="site-nav" aria-label="Primary">
@@ -103,8 +106,14 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <div class="footer-left">
-          <p class="footer-title">&gt;_ {{ config.title }} · {{ trans(key="role", lang=active_lang) }}</p>
-          <p class="footer-meta">{{ trans(key="tagline", lang=active_lang) }}</p>
+          <a href="{{ home_url }}" class="footer-brand-link" aria-label="{{ config.title }} {{ trans(key='nav_home', lang=active_lang) }}">
+            <img src="/logo-dark.png?h={{ logo_dark_hash | truncate(length=12, end="") }}" alt="" width="33" height="46" class="footer-logo logo-for-dark" aria-hidden="true">
+            <img src="/logo-light.png?h={{ logo_light_hash | truncate(length=12, end="") }}" alt="" width="33" height="46" class="footer-logo logo-for-light" aria-hidden="true">
+          </a>
+          <div class="footer-text">
+            <p class="footer-title">{{ config.title }} · {{ trans(key="role", lang=active_lang) }}</p>
+            <p class="footer-meta">{{ trans(key="tagline", lang=active_lang) }}</p>
+          </div>
         </div>
         <div class="footer-right">
           <div class="footer-links">

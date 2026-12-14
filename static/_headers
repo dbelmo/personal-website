@@ -17,6 +17,14 @@
   ! Cache-Control
   Cache-Control: public, max-age=86400
 
-/favicon.svg
+/favicon.png
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
+/logo-dark.png
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
+/logo-light.png
   ! Cache-Control
   Cache-Control: public, max-age=86400

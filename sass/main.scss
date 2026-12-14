@@ -65,7 +65,7 @@
   --max-w: 1120px;
 }
 
-// Toggle button label states (Dark -> show "Light" option; Light -> show "Dark" option)
+// Toggle button label & theme-aware logo states (Dark default -> show "Light" option & dark-bg logo)
 .theme-switch .icon-sun,
 .theme-switch .theme-label-light {
   display: inline-flex;
@@ -73,6 +73,14 @@
 
 .theme-switch .icon-moon,
 .theme-switch .theme-label-dark {
+  display: none;
+}
+
+.logo-for-dark {
+  display: block;
+}
+
+.logo-for-light {
   display: none;
 }
 
@@ -90,6 +98,14 @@
   :root:not([data-theme="dark"]) .theme-switch .theme-label-dark {
     display: inline-flex;
   }
+
+  :root:not([data-theme="dark"]) .logo-for-dark {
+    display: none;
+  }
+
+  :root:not([data-theme="dark"]) .logo-for-light {
+    display: block;
+  }
 }
 
 :root[data-theme="light"] {
@@ -104,6 +120,14 @@
   .theme-switch .theme-label-dark {
     display: inline-flex;
   }
+
+  .logo-for-dark {
+    display: none;
+  }
+
+  .logo-for-light {
+    display: block;
+  }
 }
 
 :root[data-theme="dark"] {
@@ -116,6 +140,14 @@
 
   .theme-switch .icon-moon,
   .theme-switch .theme-label-dark {
+    display: none;
+  }
+
+  .logo-for-dark {
+    display: block;
+  }
+
+  .logo-for-light {
     display: none;
   }
 }
@@ -243,7 +275,7 @@ p {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.65rem;
   color: var(--text);
   font-weight: 700;
   font-size: 1rem;
@@ -254,18 +286,10 @@ p {
   }
 }
 
-.brand-prompt {
-  font-family: var(--font-mono);
-  color: var(--accent);
-  font-weight: 700;
-}
-
-.brand-status {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--emerald);
-  box-shadow: 0 0 0 3px var(--emerald-soft);
+.brand-logo {
+  height: 2.875rem;
+  width: auto;
+  flex-shrink: 0;
 }
 
 .site-nav {
@@ -1449,6 +1473,24 @@ p {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1.25rem;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.footer-brand-link {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.footer-logo {
+  height: 2.875rem;
+  width: auto;
+  flex-shrink: 0;
 }
 
 .footer-title {
