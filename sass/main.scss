@@ -288,7 +288,7 @@ p {
 }
 
 .brand-logo {
-  height: 2.875rem;
+  height: 1.5rem;
   width: auto;
   flex-shrink: 0;
 }
@@ -1489,8 +1489,15 @@ p {
 }
 
 .footer-logo {
-  height: 2.875rem;
+  height: 1.375rem;
   width: auto;
+  flex-shrink: 0;
+}
+
+.footer-sep {
+  width: 1px;
+  height: 1.75rem;
+  background: var(--border);
   flex-shrink: 0;
 }
 

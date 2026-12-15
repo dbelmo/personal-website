@@ -47,9 +47,8 @@
     <header class="site-header">
       <div class="container header-inner">
         <a href="{{ home_url }}" class="brand" aria-label="{{ config.title }} {{ trans(key='nav_home', lang=active_lang) }}">
-          <img src="/logo-dark.png?h={{ logo_dark_hash | truncate(length=12, end="") }}" alt="" width="33" height="46" class="brand-logo logo-for-dark" aria-hidden="true">
-          <img src="/logo-light.png?h={{ logo_light_hash | truncate(length=12, end="") }}" alt="" width="33" height="46" class="brand-logo logo-for-light" aria-hidden="true">
-          <span class="brand-name">{{ config.title }}</span>
+          <img src="/logo-dark.png?h={{ logo_dark_hash | truncate(length=12, end="") }}" alt="{{ config.title }}" width="87" height="24" class="brand-logo logo-for-dark">
+          <img src="/logo-light.png?h={{ logo_light_hash | truncate(length=12, end="") }}" alt="{{ config.title }}" width="87" height="24" class="brand-logo logo-for-light">
         </a>
 
         <nav class="site-nav" aria-label="Primary">
@@ -107,9 +106,10 @@
       <div class="container footer-inner">
         <div class="footer-left">
           <a href="{{ home_url }}" class="footer-brand-link" aria-label="{{ config.title }} {{ trans(key='nav_home', lang=active_lang) }}">
-            <img src="/logo-dark.png?h={{ logo_dark_hash | truncate(length=12, end="") }}" alt="" width="33" height="46" class="footer-logo logo-for-dark" aria-hidden="true">
-            <img src="/logo-light.png?h={{ logo_light_hash | truncate(length=12, end="") }}" alt="" width="33" height="46" class="footer-logo logo-for-light" aria-hidden="true">
+            <img src="/logo-dark.png?h={{ logo_dark_hash | truncate(length=12, end="") }}" alt="" width="79" height="22" class="footer-logo logo-for-dark" aria-hidden="true">
+            <img src="/logo-light.png?h={{ logo_light_hash | truncate(length=12, end="") }}" alt="" width="79" height="22" class="footer-logo logo-for-light" aria-hidden="true">
           </a>
+          <span class="footer-sep" aria-hidden="true"></span>
           <div class="footer-text">
             <p class="footer-title">{{ config.title }} · {{ trans(key="role", lang=active_lang) }}</p>
             <p class="footer-meta">{{ trans(key="tagline", lang=active_lang) }}</p>
